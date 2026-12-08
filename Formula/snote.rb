@@ -3,8 +3,8 @@
 class Snote < Formula
   desc "Terminal client for Simplenote notes"
   homepage "https://github.com/donnishcomau/snote"
-  url "https://github.com/donnishcomau/snote/releases/download/v0.2.12/snote-0.2.12.tar.gz"
-  sha256 "f60cd0548302652a31cdbc8278ae30099a843769e53064f02d8efed4b4c80b0f"
+  url "https://github.com/donnishcomau/snote/releases/download/v0.2.13/snote-0.2.13.tar.gz"
+  sha256 "b8ac2c8ff870493f400d9049f72d9584f355e1fa00fbca76e21241cef18b16f4"
   license "GPL-2.0-only"
 
   depends_on "node"
