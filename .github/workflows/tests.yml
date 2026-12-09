@@ -1,6 +1,5 @@
-# PRIVATE DRAFT (#444): the tap's CI, copied to Donnishcomau/homebrew-snote only on the owner's go. Inert here: GitHub runs
-# workflows from the repository root .github only. Actions pinned by commit SHA (GH-1), read-only token. Formulae are named by
-# tap (setup-homebrew taps this repo): Homebrew refuses `brew audit` and `brew install` on a formula path outside a tap.
+# Actions pinned by commit SHA; read-only token. Formulae are named by tap (setup-homebrew taps this repo):
+# Homebrew refuses `brew audit` and `brew install` on a formula path outside a tap.
 name: tests
 on:
   pull_request:

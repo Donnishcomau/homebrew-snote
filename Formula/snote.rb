@@ -1,5 +1,3 @@
-# PRIVATE DRAFT (#444): the formula of the tap Donnishcomau/homebrew-snote. It is copied to the tap only on the owner's go;
-# the snote public export does not carry homebrew/. Bump: homebrew/BUMP.md (url, sha256 and version only, after the gate).
 class Snote < Formula
   desc "Terminal client for Simplenote notes"
   homepage "https://github.com/donnishcomau/snote"
