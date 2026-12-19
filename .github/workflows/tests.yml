@@ -11,7 +11,8 @@ jobs:
   formula:
     strategy:
       matrix:
-        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-6vcpu-macos-15]
+        # Blacksmith has no Intel macOS runners: the Intel leg stays on GitHub-hosted macos-15-intel.
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-6vcpu-macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.os == 'macos-15-intel' }}
     steps:
