@@ -15,6 +15,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.os == 'macos-15-intel' }}
     steps:
+      # The Blacksmith Ubuntu image ships Linuxbrew owned by another user; setup-homebrew must write to it.
+      - if: runner.os == 'Linux'
+        run: if [ -d /home/linuxbrew ]; then sudo chown -R "$(id -u):$(id -g)" /home/linuxbrew; fi
       - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
