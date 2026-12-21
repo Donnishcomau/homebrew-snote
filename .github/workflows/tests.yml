@@ -19,9 +19,15 @@ jobs:
       - if: runner.os == 'Linux'
         run: if [ -d /home/linuxbrew ]; then sudo chown -R "$(id -u):$(id -g)" /home/linuxbrew; fi
       - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29
+        id: homebrew
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Cache Homebrew Ruby gems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.homebrew.outputs.gems-path }}
+          key: homebrew-gems-${{ matrix.os }}-${{ runner.arch }}-${{ steps.homebrew.outputs.gems-hash }}
       - run: brew style donnishcomau/snote
       - run: brew audit --strict --new donnishcomau/snote/snote
       - run: brew install --build-from-source donnishcomau/snote/snote
