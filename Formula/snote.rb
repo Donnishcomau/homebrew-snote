@@ -4,15 +4,21 @@ class Snote < Formula
   license "GPL-2.0-only"
 
   on_macos do
-    url "https://github.com/donnishcomau/snote/releases/download/v0.2.16/snote-0.2.16-darwin-arm64.tar.xz"
-    sha256 "b36bbb5ba14cbc544b45f0ac5edd18640663cb334912afff95d400bfe9d17fce"
     depends_on arch: :arm64
+
+    on_arm do
+      url "https://github.com/donnishcomau/snote/releases/download/v0.2.17/snote-0.2.17-darwin-arm64.tar.xz"
+      sha256 "550790a57a0add07a97335719ada729e3dc3532261c46cdcf2357e9416418d93"
+    end
   end
 
   on_linux do
-    url "https://github.com/donnishcomau/snote/releases/download/v0.2.16/snote-0.2.16-linux-x64.tar.xz"
-    sha256 "096b71adc1d896f4fddb9abaca2d6dee165a6cf67b2047d45c0115868432000a"
     depends_on arch: :x86_64
+
+    on_intel do
+      url "https://github.com/donnishcomau/snote/releases/download/v0.2.17/snote-0.2.17-linux-x64.tar.xz"
+      sha256 "620747eb4f69cf1097b45dc151cb146e31428eb224cc2c39e19f49423c26ed86"
+    end
   end
 
   def install
